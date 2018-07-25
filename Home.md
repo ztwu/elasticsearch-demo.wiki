@@ -23,3 +23,16 @@ curl -XPUT '172.31.17.2:9200/edmp-bigdata-test/test/_mapping' -d '
         }
     }
 }'
+
+3,新建文档
+curl -XPUT '172.31.17.2:9200/edmp-bigdata-test/test' -d '
+{
+  "user_id": "003",
+  "user_name": "ztwu3"
+}'
+
+
+
+
+
+
