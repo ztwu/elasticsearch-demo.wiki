@@ -1,7 +1,7 @@
 # elasticsearch restful-api接口
 
 1,创建索引
-curl -XPUT '172.31.17.2:9200/edmp-bigdata-test' -d '
+curl -XPUT '****:9200/edmp-bigdata-test' -d '
 {
     "settings": {
         "index.number_of_replicas": "0",
@@ -10,7 +10,7 @@ curl -XPUT '172.31.17.2:9200/edmp-bigdata-test' -d '
 }'
 
 2,创建类型
-curl -XPUT '172.31.17.2:9200/edmp-bigdata-test/test/_mapping' -d '
+curl -XPUT '****:9200/edmp-bigdata-test/test/_mapping' -d '
 {
     "test": {
         "properties": {
@@ -25,17 +25,17 @@ curl -XPUT '172.31.17.2:9200/edmp-bigdata-test/test/_mapping' -d '
 }'
 
 3,新建文档
-curl -XPUT '172.31.17.2:9200/edmp-bigdata-test/test/' -d '
+curl -XPUT '****:9200/edmp-bigdata-test/test/' -d '
 {
   "user_id": "003",
   "user_name": "ztwu3"
 }'
 
 4,查询文档
-curl -XGET '172.31.17.2:9200/edmp-bigdata-test/test/1'
+curl -XGET '****:9200/edmp-bigdata-test/test/1'
 
 5,删除文档
-curl -XDELETE '172.31.17.2:9200/edmp-bigdata-test/test/1'
+curl -XDELETE '****:9200/edmp-bigdata-test/test/1'
 
 
 
