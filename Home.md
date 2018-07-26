@@ -181,3 +181,51 @@ curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
     }
   }
 }'
+
+12,聚合查询语句
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "city_id": "1124"
+          }
+        },
+        {
+          "term": {
+            "district_id": "all"
+          }
+        },
+        {
+          "term": {
+            "school_id": "all"
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "group_by_state": {
+      "terms": {
+        "field": "exam_id",
+        "order": {
+          "avg_num": "desc"
+        }
+      },
+      "aggs": {
+        "avg_num": {
+          "avg": {
+            "field": "sch_num"
+          }
+        }
+      }
+    }
+  },
+  "sort": {
+    "exam_id": {
+      "order": "desc"
+    }
+  }
+}'
