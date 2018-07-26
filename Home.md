@@ -94,6 +94,90 @@ curl -XPOST '****:9200/_bulk' -d '{ "create" : { "_index" : "edmp-bigdata-test",
 { "user_id" : "ztwu01","user_name":"ztwu01" }\n'
 
 
+11,查询语句
+--match查询
+--match是代表模糊匹配
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+"query":{"match":{"user_id":"002"}}}'
 
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+"query":{"match_all":{}}}'
 
+--term查询
+--term是代表完全匹配
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+"query":{"term":{"user_id":"002"}}}'
 
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "user_id": "002"
+          }
+        },
+        {
+          "term": {
+            "user_name": "sdjia"
+          }
+        }
+      ]
+    }
+  }
+}'
+
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+  "query": {
+    "bool": {
+      "must_not": [
+        {
+          "term": {
+            "user_id": "002"
+          }
+        },
+        {
+          "term": {
+            "user_name": "sdjia"
+          }
+        }
+      ]
+    }
+  }
+}'
+
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "user_id": "002"
+          }
+        },
+        {
+          "term": {
+            "user_id": "005"
+          }
+        }
+      ]
+    }
+  }
+}'
+
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+  "query": {
+    "bool": {
+      "filter": {
+        "term": {
+          "user_id": "005"
+        }
+      },
+      "must":{
+        "term":{
+            "user_name":"ztwu5"
+        }
+      }
+    }
+  }
+}'
