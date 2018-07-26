@@ -25,18 +25,73 @@ curl -XPUT '****:9200/edmp-bigdata-test/test/_mapping' -d '
 }'
 
 3,新建文档
-curl -XPUT '****:9200/edmp-bigdata-test/test/' -d '
+--自定义_id
+curl -XPUT '****:9200/edmp-bigdata-test/test/4' -d '
 {
-  "user_id": "003",
-  "user_name": "ztwu3"
+  "user_id": "004",
+  "user_name": "ztwu4"
+}'
+curl -XPOST '****:9200/edmp-bigdata-test/test' -d '
+{
+  "user_id": "005",
+  "user_name": "ztwu5"
 }'
 
 4,查询文档
 curl -XGET '****:9200/edmp-bigdata-test/test/1'
 
-5,删除文档
+5,删除文档-_id
 curl -XDELETE '****:9200/edmp-bigdata-test/test/1'
 
+6,删除文档-按查询结果
+curl -XPOST '****:9200/edmp-bigdata-test/test/_delete_by_query' -d '
+{
+    "query":{
+        "match":{
+            "user_name":"ztwu2"
+        }
+    }
+}'
+
+7,更新文档
+curl -XPUT '****:9200/edmp-bigdata-test/test/4' -d '
+{
+  "user_id": "0044",
+  "user_name": "ztwu44"
+}'
+curl -XPOST '****:9200/edmp-bigdata-test/test/4/_update' -d '
+{
+    "doc":{
+        "user_id": "00444",
+        "user_name": "ztwu444"
+    }
+}'
+
+8,更新文档-按查询结果
+curl -XPOST '****:9200/edmp-bigdata-test/test/_update_by_query' -d '
+{
+    "query":{
+        "term":{
+            "user_name":"ztwu5"
+        }
+    }
+}'
+
+9,混合查询
+curl -XGET '****:9200/edmp-bigdata-test/test/_mget' -d '{
+    "docs":[
+        {
+            "_id":"AWTQXJ59J_r5Nu3bJl1H"
+        },
+        {
+            "_id":"4"
+        }
+    ]
+}'
+
+10,批量操作
+curl -XPOST '****:9200/_bulk' -d '{ "create" : { "_index" : "edmp-bigdata-test", "_type" : "test", "_id" : "10" } }\n
+{ "user_id" : "ztwu01","user_name":"ztwu01" }\n'
 
 
 
