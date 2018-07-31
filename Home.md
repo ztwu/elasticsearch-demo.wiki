@@ -229,3 +229,45 @@ curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '
     }
   }
 }'
+
+13,新增type字段
+curl -XPOST 'http://****:9200/edmp_bigdata_exam_dictionary/_mapping/dm_standard_union_exam/' -d '{
+  "properties": {
+    "school_term": {
+      "type": "keyword"
+    },
+    "school_year": {
+      "type": "keyword"
+    }
+  }
+}'
+
+14,指定字段查询
+curl -XPOST 'http://****:9200/edmp_bigdata_test/test_demo/_search/' -d '{
+  "stored_fields": [
+    "test_store"
+  ],
+  "query": {
+    "match_all": {}
+  }
+}'
+
+15,查询字段高亮显示
+curl -XPOST 'http://****:9200/edmp_bigdata_test/test_demo/_search/' -d '{
+  "query": {
+    "match_phrase": {
+      "user_name": "ztwu01"
+    }
+  },
+  "highlight": {
+    "pre_tags": [
+      "<b>"
+    ],
+    "post_tags": [
+      "</b>"
+    ],
+    "fields": {
+      "user_name": {}
+    }
+  }
+}'
