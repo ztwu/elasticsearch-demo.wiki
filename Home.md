@@ -271,3 +271,19 @@ curl -XPOST 'http://****:9200/edmp_bigdata_test/test_demo/_search/' -d '{
     }
   }
 }'
+
+16,操作索引配置信息
+查看：
+curl -XGET http://****:9200/zhouls/_settings?pretty
+
+操作不存在索引：
+curl -XPUT '****:9200/liuch/' -d'{"settings":{"number_of_shards":3,"number_of_replicas":0}}'
+
+操作已存在索引：
+curl -XPUT '****:9200/zhouls/_settings' -d'{"index":{"number_of_replicas":1}}'
+
+解锁索引
+curl -H 'Content-Type: application/json' -XPUT '****:9200/edmp_bigdata_exam_class_subject_report/_settings' -d'{"index.blocks.read_only_allow_delete": null}'
+
+
+
