@@ -182,6 +182,48 @@ curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
   }
 }'
 
+复杂查询
+curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "school_term": "2018-1"
+          }
+        },
+        {
+          "term": {
+            "school_id": "1010000001000003080"
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "term": {
+            "grade_code": "10"
+          }
+        },
+        {
+          "term": {
+            "grade_code": "11"
+          }
+        }
+      ],
+      "filter": {
+        "bool": {
+          "should": {
+            "term": {
+              "subject_code": "01"
+            }
+          }
+        }
+      }
+    }
+  }
+}'
+
+
 12,聚合查询语句
 curl -XPOST 'http://****:9200/edmp-bigdata-test/test/_search/' -d '
 {
@@ -282,8 +324,25 @@ curl -XPUT '****:9200/liuch/' -d'{"settings":{"number_of_shards":3,"number_of_re
 操作已存在索引：
 curl -XPUT '****:9200/zhouls/_settings' -d'{"index":{"number_of_replicas":1}}'
 
-解锁索引
-curl -H 'Content-Type: application/json' -XPUT '****:9200/edmp_bigdata_exam_class_subject_report/_settings' -d'{"index.blocks.read_only_allow_delete": null}'
+解锁集群索引
+curl -H 'Content-Type: application/json' -XPUT 'http://172.31.17.2:9200/_all/_settings' -d'{"index.blocks.read_only_allow_delete": null}'
 
+开启慢查询日志
+查询慢于 10 秒输出一个 WARN 日志。
+获取慢于 500 毫秒输出一个 DEBUG 日志。
+索引慢于 5 秒输出一个 INFO 日志。
+curl -H 'Content-Type: application/json' -XPUT 'http://****:9200/edmp_bigdata_exam_class_subject_report/_settings' -d'{
+    "index.search.slowlog.threshold.query.warn" : "10s", 
+    "index.search.slowlog.threshold.fetch.debug": "500ms", 
+    "index.indexing.slowlog.threshold.index.info": "5s" 
+}'
+
+设置集群的慢查询日志级别
+curl -H 'Content-Type: application/json' -XPUT 'http://****:9200/_cluster/_settings' -d'{
+    "transient" : {
+        "logger.index.search.slowlog" : "DEBUG", 
+        "logger.index.indexing.slowlog" : "WARN" 
+    } 
+}'
 
 
