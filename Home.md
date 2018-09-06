@@ -325,7 +325,7 @@ curl -XPUT '****:9200/liuch/' -d'{"settings":{"number_of_shards":3,"number_of_re
 curl -XPUT '****:9200/zhouls/_settings' -d'{"index":{"number_of_replicas":1}}'
 
 解锁集群索引
-curl -H 'Content-Type: application/json' -XPUT 'http://172.31.17.2:9200/_all/_settings' -d'{"index.blocks.read_only_allow_delete": null}'
+curl -H 'Content-Type: application/json' -XPUT 'http://****:9200/_all/_settings' -d'{"index.blocks.read_only_allow_delete": null}'
 
 开启慢查询日志
 查询慢于 10 秒输出一个 WARN 日志。
